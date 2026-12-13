@@ -8,8 +8,9 @@ spec:
   dependsOn:
     - name: infra
   interval: 10m0s
-  path: ./GKE_CONFIG_FLEET_DEV/config
+  path: ./GKE_CONFIG_FLEET_DEV/clusters/${CLUSTER_NAME}/config
   prune: true
+  wait: true
   sourceRef:
     kind: GitRepository
     name: flux-system

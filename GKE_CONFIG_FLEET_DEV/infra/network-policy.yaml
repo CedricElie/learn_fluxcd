@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: platform-infra
+  labels:
+    fleet.gke.io/cluster: "${CLUSTER_NAME}"
+    fleet.gke.io/env: "${ENV}"
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
