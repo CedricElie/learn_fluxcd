@@ -274,3 +274,30 @@ spec:
 - **Never commit secrets in plaintext:** Provision auth/CA Secrets via **External Secrets Operator** (GCP Secret Manager / Vault) or encrypt with **SOPS + Cloud KMS**.
 - **Private networking:** Ensure GKE VPC routing (VPN / Cloud Interconnect / Private Service Connect) and egress firewall rules allow `flux-system/source-controller` to reach the internal registry.
 - **Placement:** Keep shared corporate `HelmRepository` manifests in `infra/` (or `config/`), or keep them isolated inside `clusters/<cluster>/apps/<app>/` per application.
+
+---
+
+## 6. Ephemeral Clusters (Delete & Rebuild to Save Costs)
+
+Because all cluster state is declared in Git, you can delete DEV GKE clusters when not in use and recreate them identically later:
+
+1. Recreate the GKE cluster (`auto-cluster-01` and/or `auto-cluster-02`).
+2. Fetch credentials and re-run `flux bootstrap` pointing to the **same `--path`**:
+   ```bash
+   CLUSTER=auto-cluster-01 # or auto-cluster-02
+
+   gcloud container clusters get-credentials ${CLUSTER} \
+     --region <REGION> --project <PROJECT>
+
+   flux bootstrap github \
+     --owner=CedricElie \
+     --repository=learn_fluxcd \
+     --branch=main \
+     --path=GKE_CONFIG_FLEET_DEV/clusters/${CLUSTER} \
+     --personal
+   ```
+3. `flux bootstrap` is idempotent: Flux installs itself, syncs the existing `clusters/${CLUSTER}/` folder, and automatically rebuilds `infra` (`cert-manager`) → `config` (`ClusterIssuer`, quotas, namespaces) → `apps` (`podinfo` with that cluster's `values.yaml`).
+
+### Housekeeping Notes
+- **GitHub Deploy Keys:** Each re-bootstrap adds a new SSH deploy key under `GitHub Repo → Settings → Deploy keys`; clean up stale keys from deleted clusters periodically.
+- **Stateful / Out-of-Band Data:** Only Git-tracked manifests are restored automatically. Stateful workloads (PersistentVolumes) or external secrets require backups or External Secrets Operator.
