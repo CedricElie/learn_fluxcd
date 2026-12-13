@@ -4,3 +4,4 @@ resources:
   - namespace.yaml
   - cluster-info.yaml
   - resource-quota.yaml
+  - cert-manager
