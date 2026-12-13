@@ -20,7 +20,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m0s
-  path: ./GKE_CONFIG_FLEET/clusters/auto-cluster-01
+  path: ./GKE_CONFIG_FLEET_DEV/clusters/auto-cluster-01
   prune: true
   sourceRef:
     kind: GitRepository

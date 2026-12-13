@@ -8,7 +8,7 @@ spec:
   dependsOn:
     - name: infra
   interval: 10m0s
-  path: ./GKE_CONFIG_FLEET/config
+  path: ./GKE_CONFIG_FLEET_DEV/config
   prune: true
   sourceRef:
     kind: GitRepository
