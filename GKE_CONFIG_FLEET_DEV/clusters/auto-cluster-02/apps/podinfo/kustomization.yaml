@@ -4,3 +4,10 @@ resources:
   - namespace.yaml
   - helm-repository.yaml
   - helm-release.yaml
+configMapGenerator:
+  - name: podinfo-values
+    namespace: podinfo
+    files:
+      - values.yaml
+configurations:
+  - kustomizeconfig.yaml

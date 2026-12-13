@@ -1,0 +1,11 @@
+replicaCount: 3
+logLevel: debug
+ui:
+  message: "Hello from ${CLUSTER_NAME} (${ENV})"
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
