@@ -2,12 +2,17 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: base
+  name: infra
   namespace: flux-system
 spec:
   interval: 10m0s
-  path: ./GKE_CONFIG_FLEET_DEV/clusters/base
+  path: ./GKE_CONFIG_FLEET_DEV/infra
   prune: true
+  wait: true
   sourceRef:
     kind: GitRepository
     name: flux-system
+  postBuild:
+    substitute:
+      CLUSTER_NAME: "${CLUSTER_NAME}"
+      ENV: "${ENV}"
